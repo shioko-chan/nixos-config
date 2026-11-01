@@ -138,6 +138,7 @@ such as which packages to install, engine paths, and the machine's DPI.
 | `claude-code` | The `nixpkgs-unstable` package, with an override for the official version manifest |
 | `claude-desktop` | The `nixpkgs-claude` PR package, with overrides for the official version and checksum; `deviceScaleFactor` sets scaling for the local machine |
 | `codex` | The full official Linux release bundle with runtime library adaptations for NixOS |
+| `cubism-core` | Official Native SDK R5 Linux x86_64 shared/static Core libraries and C header, with NixOS library paths |
 | `deepseek-harness` | The `nixpkgs-harness` PR package, with a corrected Bash path and a complete launcher runtime environment |
 | `p2pool` | The `nixpkgs-unstable` package, with the source version and checksum pinned |
 | `unreal-engine` | A launcher and FHS runtime environment for a locally extracted Unreal Engine |
@@ -153,6 +154,24 @@ You can build any exported package individually, for example:
 ```bash
 nix build path:/home/kurage/nixos-config/public#claude-code --no-link --print-out-paths
 ```
+
+## Cubism Core
+
+The `cubism-core` package contains the official proprietary Core, not Cubism Editor
+or the full Framework. Its license is linked from the
+[official SDK download page](https://www.live2d.com/en/sdk/download/native/).
+Build it separately without rebuilding the system:
+
+```bash
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure path:/home/kurage/nixos-config/public#cubism-core --out-link /tmp/cubism-core
+```
+
+The shared library is `/tmp/cubism-core/lib/libLive2DCubismCore.so`, the static library
+is in the same directory, and the C header is under `/tmp/cubism-core/include`.
+Pass the shared library's absolute path to the consuming tool. No global
+`LD_LIBRARY_PATH` or FHS environment is required. The build checks that Python can
+load the patched library and call the Core and MOC version APIs; it does not test
+a model or Framework physics.
 
 ## Checking the Configuration
 
