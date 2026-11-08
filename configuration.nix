@@ -259,6 +259,7 @@ in
       source-han-serif
       nerd-fonts.jetbrains-mono
       nerd-fonts.fira-code
+      corefonts
     ];
 
     fontconfig = {
