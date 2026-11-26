@@ -140,6 +140,7 @@ such as which packages to install, engine paths, and the machine's DPI.
 | `codex` | The full official Linux release bundle with runtime library adaptations for NixOS |
 | `cubism-core` | Official Native SDK R5 Linux x86_64 shared/static Core libraries and C header, with NixOS library paths |
 | `deepseek-harness` | The `nixpkgs-harness` PR package, with a corrected Bash path and a complete launcher runtime environment |
+| `grok-bot` | Official Linux amd64 Debian release, adapted from `jordangarrison/grok-bot-flake`; includes library, Wayland and URL-handler fixes. The launcher uses `--no-sandbox` for the upstream renderer compatibility issue documented in the package. |
 | `p2pool` | The `nixpkgs-unstable` package, with the source version and checksum pinned |
 | `unreal-engine` | A launcher and FHS runtime environment for a locally extracted Unreal Engine |
 

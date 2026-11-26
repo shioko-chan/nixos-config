@@ -18,6 +18,13 @@ in
 
   system.nixos.tags = [ "plasma6" ];
 
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = "no";
+    AllowHibernation = "no";
+    AllowHybridSleep = "no";
+    AllowSuspendThenHibernate = "no";
+  };
+
   # Bootloader.
   boot.loader = {
     systemd-boot.enable = true;

@@ -3,6 +3,7 @@
   claude-desktop,
   stdenvNoCC,
   fetchurl,
+  pipewire,
   deviceScaleFactor ? null,
 }:
 
@@ -18,10 +19,11 @@ claude-desktop.override {
       if package ? src && package.pname == "claude-desktop" then
         package.overrideAttrs (
           finalAttrs: old: {
-            version = "2.9939.4";
+            version = "5.11492.5";
+            buildInputs = (old.buildInputs or [ ]) ++ [ pipewire ];
             src = fetchurl {
               url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${finalAttrs.version}_amd64.deb";
-              hash = "sha256-PP3bI78pEeBeJ7TtOFa455XflGQ7LDW1nesxfPmVvKA=";
+              hash = "sha256-uWIIsgfkULdA99vjBPYHf+2A5/PTfd1UWZHE6CAVZM8=";
             };
             postFixup =
               old.postFixup

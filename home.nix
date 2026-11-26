@@ -167,8 +167,10 @@ let
     localPackages.p2pool
     localPackages.codex
     localPackages.claude-code
+    localPackages.grok-bot
   ]
   ++ (with pkgs-unstable; [
+    antigravity-cli
     antigravity-ide
     vscode
     zoom-us
@@ -522,8 +524,6 @@ in
       rebase = {
         autoStash = true;
       };
-    };
-    extraConfig = {
       credential."https://github.com".helper = "!gh auth git-credential";
       credential."https://gist.github.com".helper = "!gh auth git-credential";
     };

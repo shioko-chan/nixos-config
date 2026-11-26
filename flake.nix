@@ -72,6 +72,7 @@
         codex = pkgs.callPackage ./packages/codex.nix { };
         cubism-core = pkgs.callPackage ./packages/cubism-core.nix { };
         deepseek-harness = harnessPkgs.callPackage ./packages/deepseek-harness.nix { };
+        grok-bot = pkgs-unstable.callPackage ./packages/grok-bot.nix { };
         p2pool = pkgs-unstable.callPackage ./packages/p2pool.nix { };
         unreal-engine = pkgs.callPackage ./packages/unreal-engine.nix { };
       };
